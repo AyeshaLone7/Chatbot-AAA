@@ -27,13 +27,13 @@ No machine learning. No internet. Just clean Python logic.
 ## 🧠 Key Concepts Used
 
 ```
-✅ if / elif / else      → Decision making based on user input
-✅ Functions             → get_reply(), handle_mood(), get_time(), run_chatbot()
-✅ while Loop            → Keeps chat running until user says 'bye'
-✅ Dictionaries          → Stores all predefined responses
-✅ Lists                 → Multiple replies per keyword
-✅ String Methods        → .lower(), .strip() for clean input handling
-✅ Modules               → time (clock), random (random replies)
+1. if / elif / else      → Decision making based on user input
+2. Functions             → get_reply(), handle_mood(), get_time(), run_chatbot()
+3. while Loop            → Keeps chat running until user says 'bye'
+4. Dictionaries          → Stores all predefined responses
+5. Lists                 → Multiple replies per keyword
+6. String Methods        → .lower(), .strip() for clean input handling
+7. Modules               → time (clock), random (random replies)
 ```
 
 ---
@@ -66,7 +66,7 @@ python --version
 python chatbot.py
 ```
 
-That's it! No installations needed. ✅
+That's it! No installations needed. 
 ```
 
 **👩🏻‍💻How the code works**
