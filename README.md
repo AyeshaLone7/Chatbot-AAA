@@ -67,17 +67,15 @@ python chatbot.py
 ```
 
 That's it! No installations needed. ✅
+```
 
-
----
-
-## ⚙️ How The Code Works
+**👩🏻‍💻How the code works**
 
 ### 1. `responses` Dictionary
 Stores all keywords and their possible replies as lists.
-```python
+python
 "hello": ["Hi there! 👋", "Hello! How can I help?", ...]
-```
+
 
 ### 2. `get_reply()` — Core Logic Function
 The brain of the chatbot. It:
