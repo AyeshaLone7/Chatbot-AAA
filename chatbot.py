@@ -1,11 +1,10 @@
-
 import time
 import random
 
 # ---------- Predefined Responses ----------
 
 responses = {
-    "hello":       ["Hi there! 👋", "Hello! How can I help?", "Hey! Nice to see you!"],
+    "hello":       ["Hi there! 👋", "Hello! How can I help?", "Hey! Nice to see you!", ],
     "how are you": ["I'm doing great, thanks for asking!", "All good on my end! What about you?"],
     "bye":         ["Goodbye! Take care 😊", "See you later!", "Bye bye! Have a good day!"],
     "your name":   ["I'm ChatBot AAA— your friendly assistant!"],
@@ -49,6 +48,13 @@ def handle_mood(user_input):
 
 def get_reply(user_input):
     user_input = user_input.lower().strip()
+
+    # Greeting aliases - hi, hy, salam, AOA sab "hello" treat honge
+    greetings = ["hi", "hy", "salam", "assalamualaikum", "aoa", "hey", "helo", "hii"]
+    for greet in greetings:
+        if greet in user_input:
+            user_input = "hello"
+            break
 
     # Check for time request
     if "time" in user_input:
