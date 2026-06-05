@@ -1,8 +1,6 @@
 import time
 import random
 
-# ---------- Predefined Responses ----------
-
 responses = {
     "hello":       ["Hi there! 👋", "Hello! How can I help?", "Hey! Nice to see you!", ],
     "how are you": ["I'm doing great, thanks for asking!", "All good on my end! What about you?"],
@@ -16,13 +14,10 @@ responses = {
                    ],
 }
 
-# ---------- Extra Feature 1: Current Time ----------
-
 def get_time():
     current = time.strftime("%I:%M %p")
     return f"⏰ Current time is: {current}"
 
-# ---------- Extra Feature 2: Mood Tracker ----------
 
 mood_log = []
 
@@ -44,36 +39,29 @@ def handle_mood(user_input):
             return replies[mood]
     return None
 
-# ---------- Core Chatbot Logic ----------
+
 
 def get_reply(user_input):
     user_input = user_input.lower().strip()
 
-    # Greeting aliases - hi, hy, salam, AOA sab "hello" treat honge
     greetings = ["hi", "hy", "salam", "assalamualaikum", "aoa", "hey", "helo", "hii"]
     for greet in greetings:
         if greet in user_input:
             user_input = "hello"
             break
 
-    # Check for time request
     if "time" in user_input:
         return get_time()
 
-    # Check for mood
     mood_reply = handle_mood(user_input)
     if mood_reply:
         return mood_reply
 
-    # Check predefined rules
     for keyword, reply_list in responses.items():
         if keyword in user_input:
-            return random.choice(reply_list)   # Random reply = more natural feel
-
-    # Default fallback
+            return random.choice(reply_list)   
     return "Hmm, I didn't quite get that 🤔 Type 'help' to see what I can do!"
 
-# ---------- Main Chat Loop ----------
 
 def run_chatbot():
     print("=" * 45)
@@ -91,14 +79,11 @@ def run_chatbot():
         reply = get_reply(user_input)
         print(f"Bot: {reply}")
 
-        # Exit condition
         if "bye" in user_input.lower():
             if mood_log:
                 print(f"\n📊 Mood Summary: You felt {', '.join(mood_log)} during our chat.")
             print("Bot: Thanks for chatting! Goodbye 👋\n")
             break
-
-# ---------- Entry Point ----------
 
 if __name__ == "__main__":
     run_chatbot()
